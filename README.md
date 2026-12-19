@@ -2,7 +2,7 @@
   <img src="logo.png" alt="Khulasa" width="160">
 </p>
 
-# Khulasa — خلاصة
+# Khulasa - خلاصة
 
 A news aggregation, summarization, and personalized recommendation platform, built for a startup and deployed to production. It pulls articles from RSS feeds, extracts and stores their content, generates AI summaries on demand, and recommends articles to each reader based on their reading history and declared interests, all backed by semantic vector search.
 
@@ -38,15 +38,15 @@ Khulasa is a set of small, single-purpose containerized services on a private ne
 
 ```mermaid
 flowchart LR
-    subgraph Edge["Edge — public"]
+    subgraph Edge["Edge - public"]
         User
         N["Nginx<br/>TLS + routing"]
     end
-    subgraph App["Application — private"]
+    subgraph App["Application - private"]
         FE["Frontend SPA"]
         API["Backend API<br/>auth · search · recommend · admin"]
     end
-    subgraph Services["Internal services — private"]
+    subgraph Services["Internal services - private"]
         SC["Scraper · headless browser"]
         EMB["Embedding runtime<br/>in-process"]
         LLM["LLM<br/>summaries + keywords"]
@@ -91,13 +91,13 @@ flowchart LR
         A2 --> A3[Embed title] --> A4[(Upsert row)]
     end
 
-    subgraph Enrichment["Enrichment — lazy, on-demand"]
+    subgraph Enrichment["Enrichment - lazy, on-demand"]
         B1[Reader requests summary] --> B2{Cached?}
         B2 -->|yes| B5[Return]
         B2 -->|no| B3[LLM summarize<br/>+ embed] --> B4[(Persist)] --> B5
     end
 
-    subgraph Serving["Serving — read path"]
+    subgraph Serving["Serving - read path"]
         C1[Search / recommend / similar] --> C2[(pgvector SQL)] --> C3[Ranked results]
     end
 
